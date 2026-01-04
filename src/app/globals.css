@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* Custom Variables */
+:root {
+  --color-primary: #7c3aed; /* Deep purple */
+  --color-secondary: #1e1b4b; /* Royal blue */
+  --color-accent: #f59e0b; /* Gold */
+  --color-crimson: #dc2626; /* Crimson */
+  --color-neon: #06ffa5; /* Neon gradient base */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-background: #0f0f0f; /* Cinematic dark */
+  --color-surface: #1a1a1a; /* Dark surface */
+  --color-light-bg: #ffffff; /* Light mode background */
+  --color-light-surface: #f8fafc; /* Light surface */
+  --color-text-primary: #ffffff; /* Light text on dark */
+  --color-text-secondary: #a1a1aa; /* Muted text */
+  --color-light-text-primary: #1e293b; /* Dark text on light */
+  --color-light-text-secondary: #64748b; /* Muted dark text */
+  --color-border: #374151; /* Dark borders */
+  --color-light-border: #e2e8f0; /* Light borders */
+  --color-hover: #2a2a2a; /* Dark hover */
+  --color-light-hover: #f1f5f9; /* Light hover */
+}
+
+/* Dark theme (default) */
+[data-theme="dark"] {
+  --bg-primary: var(--color-background);
+  --bg-secondary: var(--color-surface);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --border-color: var(--color-border);
+  --hover-color: var(--color-hover);
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --bg-primary: var(--color-light-bg);
+  --bg-secondary: var(--color-light-surface);
+  --text-primary: var(--color-light-text-primary);
+  --text-secondary: var(--color-light-text-secondary);
+  --border-color: var(--color-light-border);
+  --hover-color: var(--color-light-hover);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-poppins), var(--font-inter), sans-serif;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  line-height: 1.6;
+}
+
+/* Custom Components */
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-6 py-2 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-purple-500/25;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-800 hover:bg-gray-700 text-white font-medium px-6 py-2 rounded-lg transition-all duration-200 border border-gray-600;
+  }
+
+  .btn-accent {
+    @apply bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-black font-semibold px-6 py-2 rounded-lg transition-all duration-200 transform hover:scale-105;
+  }
+
+  .card {
+    @apply bg-gray-900/50 backdrop-blur-sm rounded-2xl shadow-xl border border-gray-800/50 p-6 hover:shadow-2xl hover:border-purple-500/30 transition-all duration-300;
+  }
+
+  .celebrity-card {
+    @apply bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl shadow-2xl border border-gray-700/50 overflow-hidden hover:shadow-purple-500/20 hover:border-purple-500/50 transition-all duration-500 transform hover:scale-105;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-gray-800/50 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 text-white placeholder-gray-400;
+  }
+
+  .glass-card {
+    @apply bg-black/20 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(135deg, #7c3aed 0%, #1e1b4b 50%, #dc2626 100%);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.3), 0 0 40px rgba(124, 58, 237, 0.1);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.slide-in {
+  animation: slideIn 0.4s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
